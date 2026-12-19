@@ -2,7 +2,7 @@
 
 Clean Wheel hides selected grenades and gadget/healing cyberware from Cyberpunk 2077's native weapon wheel and quick slots. You choose what to hide in Mod Settings; hidden items stop appearing in the wheel and quick-slot cycle. Hidden items stay in your inventory and stash, installed cyberware stays installed, and no custom HUD or overlays are added.
 
-Tested on Cyberpunk 2077 2.51.
+Tested on Cyberpunk 2077 2.51. Compatible with redscript 0.5.32 (the build currently published on NexusMods) and redscript 1.0.5 (GitHub).
 
 NexusMods page: https://www.nexusmods.com/cyberpunk2077/mods/41515
 
@@ -50,7 +50,7 @@ This covers the HUD icon, the weapon wheel, and actual gadget/healing activation
 ## Requirements
 
 - [RED4ext](https://github.com/WopsS/RED4ext/releases)
-- [redscript](https://github.com/jac3km4/redscript/releases)
+- [redscript](https://github.com/jac3km4/redscript/releases) 0.5.32 or newer (both the NexusMods 0.5.32 build and GitHub 1.0.5 are supported)
 - [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl/releases)
 - [Mod Settings](https://github.com/jackhumbert/mod_settings/releases)
 
@@ -59,7 +59,7 @@ Use versions compatible with game patch 2.51. TweakXL and Codeware are not requi
 ## Install
 
 1. Install RED4ext, redscript, ArchiveXL, and Mod Settings.
-2. Extract `CleanWheel-v1.0.0.zip` into your Cyberpunk 2077 game folder (the folder that contains `bin`, `r6`, and `engine`). The archive contains only `r6\scripts\CleanWheel\CleanWheelSettings.reds` and `r6\scripts\CleanWheel\CleanWheelHooks.reds`.
+2. Extract `CleanWheel-v1.0.1.zip` into your Cyberpunk 2077 game folder (the folder that contains `bin`, `r6`, and `engine`). The archive contains only `r6\scripts\CleanWheel\CleanWheelSettings.reds` and `r6\scripts\CleanWheel\CleanWheelHooks.reds`.
 
 The toggles appear under **Mod Settings -> Clean Wheel**.
 
@@ -72,6 +72,7 @@ The toggles appear under **Mod Settings -> Clean Wheel**.
 
 ## Compatibility
 
+- **HUD Painter 1.4.1**: compatible; source-verified with no overlapping hooks. HUD Painter only modifies HUD/menu colour controllers and does not touch the wheel, quick-slot, hotkey or equipment methods Clean Wheel hooks.
 - **Cyberware-EX**: compatible by design. Clean Wheel does not touch any method Cyberware-EX replaces or wraps.
 - **Weapon Wheel Extended / GTA-Style Weapon Wheel**: both are closed source, so their exact hooks are not verified. Vanilla RB/DPAD slots and the hotkey HUD remain filtered. If Weapon Wheel Extended adds custom pages outside the vanilla slot pool, check those pages in game with your toggles.
 - **Instant Weapon Wheel**: compatible. It only changes input timing XML.

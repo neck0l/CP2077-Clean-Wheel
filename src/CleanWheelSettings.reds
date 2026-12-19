@@ -5,7 +5,7 @@
 // the wheel item pools, and which visible fallback is used when the stored
 // hotkey binding points at a hidden item. Stored hotkey bindings are not edited.
 
-enum CleanWheelItemCategory: Int32 {
+enum CleanWheelItemCategory {
   None = 0,
   FragGrenade = 1,
   FlashGrenade = 2,
@@ -189,7 +189,7 @@ public class CleanWheelSettings extends ScriptableSystem {
     this.m_playerDetachedCallbackID = 0u;
   }
 
-  private func OnPlayerAttached(playerPuppet: GameObject) {
+  private func OnPlayerAttached(playerPuppet: ref<GameObject>) {
     if !IsDefined(playerPuppet) || !playerPuppet.IsPlayer() {
       return;
     }
@@ -197,7 +197,7 @@ public class CleanWheelSettings extends ScriptableSystem {
     this.RequestWheelRefreshForPlayer(playerPuppet);
   }
 
-  private func OnPlayerDetached(playerPuppet: GameObject) {
+  private func OnPlayerDetached(playerPuppet: ref<GameObject>) {
     let current: wref<GameObject> = this.m_player;
     if IsDefined(current) && IsDefined(playerPuppet) && current.GetEntityID() != playerPuppet.GetEntityID() {
       return;
@@ -220,7 +220,7 @@ public class CleanWheelSettings extends ScriptableSystem {
 
   // Queues the native hotkey refresh (updates the vanilla HUD hotkey widgets)
   // and the native radial wheel rebuild event. Nothing custom is drawn.
-  private func RequestWheelRefreshForPlayer(player: GameObject) -> Void {
+  private func RequestWheelRefreshForPlayer(player: ref<GameObject>) -> Void {
     if !IsDefined(player) {
       return;
     }
@@ -229,7 +229,7 @@ public class CleanWheelSettings extends ScriptableSystem {
       .GetScriptableSystemsContainer(game)
       .Get(n"EquipmentSystem") as EquipmentSystem;
     if IsDefined(eqSystem) {
-      let request: HotkeyRefreshRequest = new HotkeyRefreshRequest();
+      let request: ref<HotkeyRefreshRequest> = new HotkeyRefreshRequest();
       request.owner = player;
       eqSystem.QueueRequest(request);
     }

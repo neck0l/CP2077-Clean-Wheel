@@ -27,11 +27,11 @@ public const func CleanWheelResolveHotkeyItem(hotkey: EHotkey, storedItemID: Ite
   if ArraySize(scope) == 0 {
     return ItemID.None();
   }
-  let transactionSystem: TransactionSystem = GameInstance.GetTransactionSystem(owner.GetGame());
+  let transactionSystem: ref<TransactionSystem> = GameInstance.GetTransactionSystem(owner.GetGame());
   if !IsDefined(transactionSystem) {
     return ItemID.None();
   }
-  let ownerGO: GameObject = owner;
+  let ownerGO: ref<GameObject> = owner;
   let items: [wref<gameItemData>];
   transactionSystem.GetItemList(ownerGO, items);
 
@@ -97,9 +97,9 @@ public const final func GetActiveConsumable() -> ItemID {
 // Active weapon wheel: filter hidden items out of the RB and DPAD_UP pools.
 // RefreshHotkey, CycleHotkeys, CanPlayerCycleMisc and the wheel UI all read this.
 @wrapMethod(RadialWheelController)
-private final func GetValidItemsForMiscSlot(cyclableSlot: CyclableRadialSlot) -> [InventoryItemData] {
+final func GetValidItemsForMiscSlot(cyclableSlot: CyclableRadialSlot) -> [InventoryItemData] {
   let items: [InventoryItemData] = wrappedMethod(cyclableSlot);
-  let player: GameObject = this.GetPlayer();
+  let player: ref<GameObject> = this.GetPlayer();
   if !IsDefined(player) {
     return items;
   }
