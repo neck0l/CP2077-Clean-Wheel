@@ -59,7 +59,7 @@ Use versions compatible with game patch 2.51. TweakXL and Codeware are not requi
 ## Install
 
 1. Install RED4ext, redscript, ArchiveXL, and Mod Settings.
-2. Extract `CleanWheel-v1.0.1.zip` into your Cyberpunk 2077 game folder (the folder that contains `bin`, `r6`, and `engine`). The archive contains only `r6\scripts\CleanWheel\CleanWheelSettings.reds` and `r6\scripts\CleanWheel\CleanWheelHooks.reds`.
+2. Extract `CleanWheel-v1.0.2.zip` into your Cyberpunk 2077 game folder (the folder that contains `bin`, `r6`, and `engine`). The archive contains only `r6\scripts\CleanWheel\CleanWheelSettings.reds` and `r6\scripts\CleanWheel\CleanWheelHooks.reds`.
 
 The toggles appear under **Mod Settings -> Clean Wheel**.
 

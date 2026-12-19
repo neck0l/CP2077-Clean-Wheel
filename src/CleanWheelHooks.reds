@@ -97,7 +97,7 @@ public const final func GetActiveConsumable() -> ItemID {
 // Active weapon wheel: filter hidden items out of the RB and DPAD_UP pools.
 // RefreshHotkey, CycleHotkeys, CanPlayerCycleMisc and the wheel UI all read this.
 @wrapMethod(RadialWheelController)
-final func GetValidItemsForMiscSlot(cyclableSlot: CyclableRadialSlot) -> [InventoryItemData] {
+final func GetValidItemsForMiscSlot(cyclableSlot: ref<CyclableRadialSlot>) -> [InventoryItemData] {
   let items: [InventoryItemData] = wrappedMethod(cyclableSlot);
   let player: ref<GameObject> = this.GetPlayer();
   if !IsDefined(player) {

@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.2 - 2026-12-19
+
+Follow-up compatibility fix for redscript 0.5.32 (missed class-handle ref on the radial wheel wrapper).
+
+- Added explicit `ref<CyclableRadialSlot>` to the `RadialWheelController.GetValidItemsForMiscSlot` wrapper parameter. `CyclableRadialSlot` is a class; redscript 0.5.32 rejected the bare type (`INVALID_TYPE`) and did not bind `cyclableSlot` (`UNRESOLVED_REF`), causing the wrapper signature to fail.
+- No gameplay, save-format, or Mod Settings changes. Verified with redscript 0.5.32 (0 errors) and strict redscript-cli / scc 1.0.5 (0 warnings, 0 errors).
+- Compatible with both redscript 0.5.32 (NexusMods build) and redscript 1.0.5 (GitHub build).
+
 ## v1.0.1 - 2026-12-19
 
 Compatibility fix for redscript 0.5.32, the build currently published on NexusMods.
